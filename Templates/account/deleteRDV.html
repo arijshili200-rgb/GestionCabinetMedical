@@ -1,0 +1,13 @@
+<h1>Supprimer un rendez-vous</h1>
+
+<p>Voulez-vous vraiment supprimer ce rendez-vous ?</p>
+
+<p>Date : {{ object.Appointment_date }}</p>
+<p>Motif : {{ object.reason }}</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Confirmer la suppression</button>
+</form>
+
+<a href="{% url 'mesRDV' object.Patient_id %}">Annuler</a>

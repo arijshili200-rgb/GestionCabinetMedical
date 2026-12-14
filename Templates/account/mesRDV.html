@@ -1,0 +1,31 @@
+<h1>RDV de {{ patient.username }}</h1>
+
+    {% for rdv in rdvs %}
+
+        <p>Médecin : {{ rdv.Doctor }}</p>
+        <p>Date : {{ rdv.Appointment_date }}</p>
+        <p>Motif : {{ rdv.reason }}</p>
+        <p>Statut : {{ rdv.status }}</p>
+
+        {% if rdv.status == 'PENDING' %}
+            <a href="{% url 'updateRDV' rdv.id %}">Modifier RDV</a>
+        {% else %}
+            <p>Ce rendez-vous ne peut pas être modifié.</p>
+        {% endif %}
+
+        <a href="{% url 'deleteRDV' rdv.id %}">Supprimer RDV</a>
+
+        <hr>
+
+    {% empty %}
+        <p>Ce patient n'a aucun rendez-vous.</p>
+    {% endfor %}
+
+{% else %}
+
+    <p>Vous devez vous connecter pour consulter les rendez-vous.</p>
+    <a href="{% url 'login' %}">Se connecter</a>
+
+{% endif %}
+
+<a href="{% url 'listPatients' %}">Retour à la liste des patients</a>

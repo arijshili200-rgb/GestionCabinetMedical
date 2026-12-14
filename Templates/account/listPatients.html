@@ -1,0 +1,28 @@
+<h1>Liste des patients</h1>
+{% if user.is_authenticated %}
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Se déconnecter</button>
+    </form>
+
+{% for patient in patients %}
+
+    <p>Nom : {{ patient.username }}</p>
+    <p>Téléphone : {{ patient.phone }}</p>
+
+    <a href="{% url 'mesRDV' patient.id %}">
+        Mes RDV
+    </a>
+
+    <hr>
+
+{% empty %}
+    <p>Aucun patient trouvé.</p>
+{% endfor %}
+{% else %}
+
+    <p>Vous devez vous connecter pour consulter les rendez-vous.</p>
+    <a href="{% url 'login' %}">Se connecter</a>
+
+{% endif %}

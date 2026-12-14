@@ -1,0 +1,20 @@
+
+<h1>Mes rendez-vous</h1>
+
+{% for rdv in appointments %}
+
+    <p>Médecin : {{ rdv.doctor }}</p>
+
+    <p>Date : {{ rdv.appointment_date }}</p>
+
+    <p>Motif : {{ rdv.reason }}</p>
+
+    <p>Statut : {{ rdv.status }}</p>
+
+    <hr>
+
+{% empty %}
+
+    <p>Vous n'avez aucun rendez-vous.</p>
+
+{% endfor %}
